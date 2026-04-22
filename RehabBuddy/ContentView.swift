@@ -1,61 +1,70 @@
-//
-//  ContentView.swift
-//  RehabBuddy
-//
-//  Created by Jerome Planken on 23/03/2026.
-//
-
 import SwiftUI
 import SwiftData
 
+enum AppTab {
+    case tracker
+    case stats
+    case settings
+}
+
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @State private var selectedTab: AppTab = .tracker
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+        ZStack(alignment: .bottom) {
+            Group {
+                switch selectedTab {
+                case .tracker:
+                    TrackerView()
+                case .stats:
+                    StatsView()
+                case .settings:
+                    SettingsView()
                 }
             }
-        } detail: {
-            Text("Select an item")
+
+            floatingTabBar
         }
+        .ignoresSafeArea(.keyboard)
     }
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
+    private var floatingTabBar: some View {
+        HStack(spacing: 36) {
+            tabButton(icon: "checkmark.circle.fill", tab: .tracker)
+            tabButton(icon: "chart.bar.fill", tab: .stats)
+            tabButton(icon: "gearshape", tab: .settings)
         }
+        .padding(.horizontal, 32)
+        .padding(.vertical, 14)
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay(
+            Capsule()
+                .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+        )
+        .padding(.bottom, 8)
     }
 
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+    private func tabButton(icon: String, tab: AppTab) -> some View {
+        Button(icon, systemImage: icon) {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                selectedTab = tab
             }
         }
+        .labelStyle(.iconOnly)
+        .font(.system(size: 22, weight: .medium))
+        .foregroundStyle(selectedTab == tab ? .white : .white.opacity(0.4))
+        .symbolEffect(.bounce, value: selectedTab == tab)
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .modelContainer(for: [
+            Program.self,
+            ExerciseDefinition.self,
+            DayLog.self,
+            ExerciseLog.self,
+            SetNote.self,
+        ], inMemory: true)
+        .preferredColorScheme(.dark)
 }

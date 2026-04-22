@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C22520422F71699F00A41FA6 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C22520412F71699F00A41FA6 /* WidgetKit.framework */; };
+		C22520442F71699F00A41FA6 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C22520432F71699F00A41FA6 /* SwiftUI.framework */; };
+		C22520552F7169A100A41FA6 /* RehabBuddyWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C225203F2F71699F00A41FA6 /* RehabBuddyWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C2251FA92F7144EE00A41FA6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,17 +27,62 @@
 			remoteGlobalIDString = C2251F982F7144EB00A41FA6;
 			remoteInfo = RehabBuddy;
 		};
+		C22520532F7169A100A41FA6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2251F912F7144EB00A41FA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C225203E2F71699F00A41FA6;
+			remoteInfo = RehabBuddyWidgetExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C225205A2F7169A200A41FA6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C22520552F7169A100A41FA6 /* RehabBuddyWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		C2251F992F7144EB00A41FA6 /* RehabBuddy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RehabBuddy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2251FA82F7144EE00A41FA6 /* RehabBuddyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RehabBuddyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2251FB22F7144EE00A41FA6 /* RehabBuddyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RehabBuddyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C225203F2F71699F00A41FA6 /* RehabBuddyWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RehabBuddyWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C22520412F71699F00A41FA6 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		C22520432F71699F00A41FA6 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		C22520752F716B9D00A41FA6 /* RehabBuddyWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RehabBuddyWidgetExtension.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C22520562F7169A100A41FA6 /* Exceptions for "RehabBuddyWidget" folder in "RehabBuddyWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C225203E2F71699F00A41FA6 /* RehabBuddyWidgetExtension */;
+		};
+		C22520772F716C2B00A41FA6 /* Exceptions for "RehabBuddy" folder in "RehabBuddy" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C2251F982F7144EB00A41FA6 /* RehabBuddy */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C2251F9B2F7144EB00A41FA6 /* RehabBuddy */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C22520772F716C2B00A41FA6 /* Exceptions for "RehabBuddy" folder in "RehabBuddy" target */,
+			);
 			path = RehabBuddy;
 			sourceTree = "<group>";
 		};
@@ -43,6 +94,14 @@
 		C2251FB52F7144EE00A41FA6 /* RehabBuddyUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = RehabBuddyUITests;
+			sourceTree = "<group>";
+		};
+		C22520452F71699F00A41FA6 /* RehabBuddyWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C22520562F7169A100A41FA6 /* Exceptions for "RehabBuddyWidget" folder in "RehabBuddyWidgetExtension" target */,
+			);
+			path = RehabBuddyWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,15 +128,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C225203C2F71699F00A41FA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C22520442F71699F00A41FA6 /* SwiftUI.framework in Frameworks */,
+				C22520422F71699F00A41FA6 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		C2251F902F7144EB00A41FA6 = {
 			isa = PBXGroup;
 			children = (
+				C22520752F716B9D00A41FA6 /* RehabBuddyWidgetExtension.entitlements */,
 				C2251F9B2F7144EB00A41FA6 /* RehabBuddy */,
 				C2251FAB2F7144EE00A41FA6 /* RehabBuddyTests */,
 				C2251FB52F7144EE00A41FA6 /* RehabBuddyUITests */,
+				C22520452F71699F00A41FA6 /* RehabBuddyWidget */,
+				C22520402F71699F00A41FA6 /* Frameworks */,
 				C2251F9A2F7144EB00A41FA6 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,8 +159,18 @@
 				C2251F992F7144EB00A41FA6 /* RehabBuddy.app */,
 				C2251FA82F7144EE00A41FA6 /* RehabBuddyTests.xctest */,
 				C2251FB22F7144EE00A41FA6 /* RehabBuddyUITests.xctest */,
+				C225203F2F71699F00A41FA6 /* RehabBuddyWidgetExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		C22520402F71699F00A41FA6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C22520412F71699F00A41FA6 /* WidgetKit.framework */,
+				C22520432F71699F00A41FA6 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -102,10 +183,12 @@
 				C2251F952F7144EB00A41FA6 /* Sources */,
 				C2251F962F7144EB00A41FA6 /* Frameworks */,
 				C2251F972F7144EB00A41FA6 /* Resources */,
+				C225205A2F7169A200A41FA6 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C22520542F7169A100A41FA6 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C2251F9B2F7144EB00A41FA6 /* RehabBuddy */,
@@ -163,6 +246,28 @@
 			productReference = C2251FB22F7144EE00A41FA6 /* RehabBuddyUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		C225203E2F71699F00A41FA6 /* RehabBuddyWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C22520572F7169A200A41FA6 /* Build configuration list for PBXNativeTarget "RehabBuddyWidgetExtension" */;
+			buildPhases = (
+				C225203B2F71699F00A41FA6 /* Sources */,
+				C225203C2F71699F00A41FA6 /* Frameworks */,
+				C225203D2F71699F00A41FA6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C22520452F71699F00A41FA6 /* RehabBuddyWidget */,
+			);
+			name = RehabBuddyWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = RehabBuddyWidgetExtension;
+			productReference = C225203F2F71699F00A41FA6 /* RehabBuddyWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +289,9 @@
 						CreatedOnToolsVersion = 26.0;
 						TestTargetID = C2251F982F7144EB00A41FA6;
 					};
+					C225203E2F71699F00A41FA6 = {
+						CreatedOnToolsVersion = 26.0;
+					};
 				};
 			};
 			buildConfigurationList = C2251F942F7144EB00A41FA6 /* Build configuration list for PBXProject "RehabBuddy" */;
@@ -191,6 +299,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				sv,
 				Base,
 			);
 			mainGroup = C2251F902F7144EB00A41FA6;
@@ -203,6 +312,7 @@
 				C2251F982F7144EB00A41FA6 /* RehabBuddy */,
 				C2251FA72F7144EE00A41FA6 /* RehabBuddyTests */,
 				C2251FB12F7144EE00A41FA6 /* RehabBuddyUITests */,
+				C225203E2F71699F00A41FA6 /* RehabBuddyWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +333,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		C2251FB02F7144EE00A41FA6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C225203D2F71699F00A41FA6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +370,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C225203B2F71699F00A41FA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +389,11 @@
 			isa = PBXTargetDependency;
 			target = C2251F982F7144EB00A41FA6 /* RehabBuddy */;
 			targetProxy = C2251FB32F7144EE00A41FA6 /* PBXContainerItemProxy */;
+		};
+		C22520542F7169A100A41FA6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C225203E2F71699F00A41FA6 /* RehabBuddyWidgetExtension */;
+			targetProxy = C22520532F7169A100A41FA6 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -395,11 +524,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RehabBuddy/RehabBuddy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SBBDP94W3T;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RehabBuddy/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -427,11 +558,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = RehabBuddy/RehabBuddy.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = SBBDP94W3T;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RehabBuddy/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -538,6 +671,68 @@
 			};
 			name = Release;
 		};
+		C22520582F7169A200A41FA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = RehabBuddyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SBBDP94W3T;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RehabBuddyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RehabBuddyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Jerome.RehabBuddy.RehabBuddyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C22520592F7169A200A41FA6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = RehabBuddyWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = SBBDP94W3T;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = RehabBuddyWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = RehabBuddyWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = Jerome.RehabBuddy.RehabBuddyWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -573,6 +768,15 @@
 			buildConfigurations = (
 				C2251FC32F7144EE00A41FA6 /* Debug */,
 				C2251FC42F7144EE00A41FA6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C22520572F7169A200A41FA6 /* Build configuration list for PBXNativeTarget "RehabBuddyWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C22520582F7169A200A41FA6 /* Debug */,
+				C22520592F7169A200A41FA6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

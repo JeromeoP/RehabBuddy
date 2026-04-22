@@ -1,23 +1,11 @@
-//
-//  RehabBuddyApp.swift
-//  RehabBuddy
-//
-//  Created by Jerome Planken on 23/03/2026.
-//
-
 import SwiftUI
 import SwiftData
 
 @main
 struct RehabBuddyApp: App {
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try SharedModelContainer.makeContainer()
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
@@ -26,6 +14,7 @@ struct RehabBuddyApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(.dark)
         }
         .modelContainer(sharedModelContainer)
     }
